@@ -106,3 +106,10 @@ cluster_autoscaler:update_deps "." "${VERSION}" "${mods[@]}"
 
 # sigs.k8s.io/cluster-autoscaler/tools/go.mod
 cluster_autoscaler:update_deps "./tools" "${VERSION}" "${mods[@]}"
+
+# Kind may publish its node image after the Kubernetes release. Keep dependency
+# updates useful when that happens by deferring the image update while preserving
+# the last known-good configuration.
+if ! "${KUBE_ROOT}/hack/update-kind-image.sh"; then
+  echo "Warning: Kind image update was not completed; dependency updates were kept." >&2
+fi

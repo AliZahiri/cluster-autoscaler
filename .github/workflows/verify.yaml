@@ -53,3 +53,6 @@ jobs:
 
       - name: Verify
         run: hack/verify-all.sh -v
+
+      - name: Test Kind image updater
+        run: hack/update-kind-image_test.sh
